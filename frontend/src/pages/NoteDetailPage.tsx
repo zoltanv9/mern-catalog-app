@@ -1,5 +1,5 @@
-import { ArrowLeftIcon, CloudCog, LoaderIcon, PlusIcon } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router";
+import { ArrowLeftIcon, LoaderIcon } from "lucide-react";
+import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Note } from "../types";
 import toast from "react-hot-toast";
@@ -9,8 +9,6 @@ const NoteDetailPage = () => {
   const [note, setNote] = useState<Note | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-
-  const navigate = useNavigate();
 
   const { id } = useParams();
 
