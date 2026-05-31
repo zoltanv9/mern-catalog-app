@@ -1,0 +1,25 @@
+services:
+  # --- BACKEND SERVICE ---
+  backend:
+    build: "/home/zoltan/Documents/Programming/Learning/NodeJs+React/100 Hours Wev Development - 23 projects"
+    ports:
+      - "5001:5001"
+    volumes:
+      - .:/app
+    working_dir: /app/backend
+    # 👇 ADD THESE TWO LINES 👇
+    tty: true
+    #command: tail -f /dev/null
+    command: npm run dev
+
+  # --- FRONTEND SERVICE ---
+  frontend:
+    build: "/home/zoltan/Documents/Programming/Learning/NodeJs+React/100 Hours Wev Development - 23 projects"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    working_dir: /app/frontend
+    stdin_open: true
+    tty: true
+    command: npm run dev -- --host 0.0.0.0
